@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bijak — Belajar Sosiologi SMA Interaktif</title>
+  <meta name="description" content="Website pembelajaran Sosiologi interaktif untuk siswa SMA kelas X, XI, dan XII dengan Portal Siswa dan Portal Guru." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Kerangka utama aplikasi: Sidebar (Desktop) + Area Konten Utama -->
+  <div class="app-shell" id="appShell">
+    <!-- Navigasi Samping untuk Laptop / Desktop (diisi dinamis sesuai Portal Siswa / Portal Guru) -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Utama">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect width="36" height="36" rx="10" fill="#1D63ED" />
+            <path d="M18 9L28 14L18 19L8 14L18 9Z" fill="#FFFFFF" />
+            <path d="M11 16.5V22.5C11 24.4 14.1 26 18 26C21.9 26 25 24.4 25 22.5V16.5L18 20L11 16.5Z" fill="#FDBA74" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Bijak</span>
+          <span class="brand-subtitle" id="roleSubtitle">Portal Siswa • Sosiologi</span>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Dinamis (Berubah antara Halaman Siswa & Halaman Guru) -->
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <!-- Kartu Status Bawah Sidebar -->
+      <div class="sidebar-progress-card" id="sidebarFooterCard">
+        <div class="sidebar-progress-head">
+          <span>Penyelesaian</span>
+          <strong id="sidebarPercent">0%</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="sidebarProgressBar" style="width: 0%"></div>
+        </div>
+        <p class="sidebar-progress-note" id="sidebarProgressNote">0 dari 6 sub-bab tuntas</p>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="main-wrapper">
+      <!-- Header Atas -->
+      <header class="topbar">
+        <div class="topbar-mobile-brand">
+          <span class="brand-badge">Bijak</span>
+          <span class="topbar-subject" id="topbarMobileRole">Siswa</span>
+        </div>
+
+        <div class="search-box" id="searchBoxWrapper">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari topik atau sub-bab sosiologi..."
+            aria-label="Cari materi sosiologi"
+          />
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="pill-status" id="topbarProgressBtn" title="Ringkasan status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="topbarProgressText">Progres: 0%</span>
+          </button>
+
+          <!-- Tombol Pemisah Tampilan Halaman Siswa & Halaman Guru -->
+          <button type="button" class="btn btn-role-switch" id="roleSwitchBtn">
+            👩‍🏫 Halaman Guru
+          </button>
+        </div>
+      </header>
+
+      <!-- Kontainer Dinamis Utama -->
+      <main id="appContent" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Navigasi Bawah Khusus HP (diisi dinamis sesuai Portal Siswa / Portal Guru) -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi Ponsel"></nav>
+
+  <!-- Modal Pratinjau PDF / Edit Cepat -->
+  <div class="modal-backdrop" id="appModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Pratinjau</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="modalCloseBtn">✕ Tutup</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Memuat data, penyimpanan, modul guru, dan pengontrol utama -->
+  <script src="data.js"></script>
+  <script src="storage.js"></script>
+  <script src="teacher.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

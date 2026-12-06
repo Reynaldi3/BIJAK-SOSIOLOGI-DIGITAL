@@ -1,0 +1,2155 @@
+/* ==========================================================================
+   styles.css — Tema Cerah, Bersih, Modern (Biru & Oranye) untuk Bijak Sosiologi
+   ========================================================================== */
+
+:root {
+  /* Palet warna utama */
+  --navy: #0f2952;
+  --navy-soft: #17376b;
+  --blue: #1d63ed;
+  --blue-hover: #1552cc;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+
+  --orange: #f97316;
+  --orange-hover: #ea580c;
+  --orange-soft: #fff7ed;
+  --orange-border: #fed7aa;
+  --yellow: #facc15;
+
+  /* Warna netral & permukaan berwarna lembut (tidak putih polos) */
+  --bg-page: #dceafe;
+  --surface: #f2f7ff;
+  --surface-strong: #e4effe;
+  --surface-muted: #e9f2ff;
+  --text-main: #0f172a;
+  --text-body: #1e293b;
+  --text-muted: #475569;
+  --border: #bfdbfe;
+
+  /* Warna status & umpan balik kuis */
+  --success: #15803d;
+  --success-bg: #f0fdf4;
+  --success-border: #86efac;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #fca5a5;
+  --warning-bg: #fffbeb;
+  --warning-text: #b45309;
+  --warning-border: #fde68a;
+
+  /* Bentuk & bayangan */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 4px 14px rgba(15, 41, 82, 0.05), 0 1px 3px rgba(15, 41, 82, 0.04);
+  --shadow-md: 0 14px 34px rgba(15, 41, 82, 0.09), 0 4px 12px rgba(29, 99, 237, 0.06);
+  --shadow-lg: 0 22px 48px rgba(15, 41, 82, 0.14);
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Reset dasar */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 10% 6%, rgba(37, 99, 235, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 92% 10%, rgba(249, 115, 22, 0.20) 0%, transparent 38%),
+    radial-gradient(circle at 82% 88%, rgba(14, 165, 233, 0.22) 0%, transparent 42%),
+    linear-gradient(155deg, #dbeafe 0%, #e0e7ff 48%, #ffedd5 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-teacher-mode {
+  --bg-page: #d1fae5;
+  --surface: #ecfdf5;
+  --surface-strong: #d8f8ea;
+  --surface-muted: #e6fbf2;
+  --border: #99f6e4;
+  background-color: #d1fae5;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(13, 148, 136, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 90% 14%, rgba(245, 158, 11, 0.18) 0%, transparent 38%),
+    linear-gradient(155deg, #ccfbf1 0%, #dbeafe 52%, #fef3c7 100%);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-content > * {
+  animation: fadeSlideUp 0.28s ease-out both;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Kerangka Utama (Sidebar Desktop + Main Content)
+   ========================================================================== */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 268px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #0d2449 0%, #091a38 100%);
+  color: #ffffff;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-shadow: 4px 0 24px rgba(10, 25, 55, 0.12);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(29, 99, 237, 0.35);
+}
+
+.brand-title {
+  display: block;
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.brand-subtitle {
+  display: block;
+  font-size: 0.78rem;
+  color: #bfdbfe;
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 22px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #dbeafe;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  position: relative;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.nav-btn.is-active {
+  background: linear-gradient(135deg, var(--blue) 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(29, 99, 237, 0.38);
+}
+
+.nav-btn.is-active::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--yellow);
+}
+
+.nav-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.sidebar-progress-card {
+  margin-top: auto;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.sidebar-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #dbeafe;
+  margin-bottom: 10px;
+}
+
+.sidebar-progress-head strong {
+  color: var(--yellow);
+  font-size: 1rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.progress-track.is-light {
+  background: #e2e8f0;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--orange) 0%, var(--yellow) 100%);
+  transition: width 0.35s ease;
+}
+
+.progress-fill.is-blue {
+  background: linear-gradient(90deg, var(--blue) 0%, #38bdf8 100%);
+}
+
+.sidebar-progress-note {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+/* ==========================================================================
+   Area Utama & Topbar
+   ========================================================================== */
+.main-wrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.88) 0%, rgba(224, 231, 255, 0.88) 65%, rgba(255, 237, 213, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.75);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+body.is-teacher-mode .topbar {
+  background: linear-gradient(90deg, rgba(204, 251, 241, 0.9) 0%, rgba(209, 250, 229, 0.9) 65%, rgba(254, 243, 199, 0.88) 100%);
+  border-bottom-color: rgba(94, 234, 212, 0.8);
+}
+
+.topbar-mobile-brand {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-badge {
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.topbar-subject {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+
+.search-box {
+  flex: 1;
+  max-width: 460px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px 10px 40px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.pill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--blue-border);
+  background: var(--surface);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.88rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.pill-status:hover {
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.main-content {
+  padding: 26px 28px 48px;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Tombol & Badge Umum
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(29, 99, 237, 0.24);
+}
+
+.btn-primary:hover {
+  background: var(--blue-hover);
+}
+
+.btn-accent {
+  background: var(--orange);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.24);
+}
+
+.btn-accent:hover {
+  background: var(--orange-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--navy);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-muted);
+  border-color: #cbd5e1;
+}
+
+.btn-ghost-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.btn-ghost-danger:hover {
+  background: #fee2e2;
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Badge Status Progres */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.badge-grade {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid var(--blue-border);
+}
+
+.badge-not-started {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.badge-in-progress {
+  background: var(--orange-soft);
+  color: #c2410c;
+  border: 1px solid var(--orange-border);
+}
+
+.badge-completed {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+/* ==========================================================================
+   Halaman 1: Beranda (Hero Banner + Filter + Kartu Bab)
+   ========================================================================== */
+.hero-banner {
+  background: linear-gradient(125deg, #0d2652 0%, #1d63ed 62%, #38bdf8 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 32px 34px;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1.6fr auto;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 26px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.25) 0%, transparent 70%);
+  top: -90px;
+  right: -60px;
+  pointer-events: none;
+}
+
+.hero-banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero-banner h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.hero-banner h1 span {
+  color: var(--yellow);
+}
+
+.hero-desc {
+  margin: 0 0 20px;
+  color: #e2e8f0;
+  max-width: 560px;
+  font-size: 0.98rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-ring-card {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  text-align: center;
+  min-width: 170px;
+}
+
+.progress-ring-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 8px;
+}
+
+.progress-ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.hero-ring-label {
+  font-size: 0.84rem;
+  color: #dbeafe;
+  font-weight: 600;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.filter-btn.is-active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.chapter-card {
+  background: linear-gradient(180deg, #f4f8ff 0%, #e4efff 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.chapters-grid .chapter-card:nth-child(3n + 1),
+.subchapters-grid .chapter-card:nth-child(3n + 1) {
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: #93c5fd;
+}
+
+.chapters-grid .chapter-card:nth-child(3n + 2),
+.subchapters-grid .chapter-card:nth-child(3n + 2) {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #fdba74;
+}
+
+.chapters-grid .chapter-card:nth-child(3n + 3),
+.subchapters-grid .chapter-card:nth-child(3n + 3) {
+  background: linear-gradient(180deg, #ecfeff 0%, #cffafe 100%);
+  border-color: #67e8f9;
+}
+
+body.is-teacher-mode .chapters-grid .chapter-card:nth-child(3n + 1) {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%);
+  border-color: #5eead4;
+}
+
+body.is-teacher-mode .chapters-grid .chapter-card:nth-child(3n + 2) {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border-color: #fcd34d;
+}
+
+body.is-teacher-mode .chapters-grid .chapter-card:nth-child(3n + 3) {
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: #93c5fd;
+}
+
+.chapter-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue-border);
+}
+
+.chapter-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapter-visual {
+  height: 98px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  color: #ffffff;
+  font-weight: 800;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 -10px 24px rgba(15, 23, 42, 0.14);
+}
+
+.chapter-visual::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  right: -24px;
+  top: -28px;
+  pointer-events: none;
+}
+
+.chapter-visual-num {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.92;
+}
+
+.chapter-visual-icon {
+  font-size: 2.35rem;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+.chapter-title {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+.chapter-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-body);
+  flex: 1;
+}
+
+.chapter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.chapter-card-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Halaman 2: Materi per Bab (Penjelasan Bertahap, Contoh, Diagram, Ringkasan)
+   ========================================================================== */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.breadcrumb button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: inherit;
+}
+
+.material-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 22px;
+  align-items: start;
+}
+
+.card-panel {
+  background: linear-gradient(180deg, #f6f9ff 0%, #eaf2ff 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+body.is-teacher-mode .card-panel {
+  background: linear-gradient(180deg, #f2fdfa 0%, #e1fbf4 100%);
+  border-color: #99f6e4;
+}
+
+.material-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.material-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.material-header h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.step-indicator {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.step-title {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  color: var(--navy);
+}
+
+.step-body p {
+  margin: 0 0 14px;
+  color: var(--text-body);
+}
+
+.step-bullets {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  color: var(--text-body);
+}
+
+.step-bullets li {
+  margin-bottom: 8px;
+}
+
+.example-box {
+  background: var(--orange-soft);
+  border: 1px solid var(--orange-border);
+  border-left: 5px solid var(--orange);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+
+.example-label {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #c2410c;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.example-box p {
+  margin: 0;
+  color: #431407;
+  font-size: 0.95rem;
+}
+
+.diagram-card {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 20px 0;
+}
+
+.diagram-card h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.diagram-caption {
+  margin: 10px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.summary-box {
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-top: 22px;
+}
+
+.summary-box h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-size: 1.08rem;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-body);
+}
+
+.summary-box li {
+  margin-bottom: 6px;
+}
+
+.step-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* Panel Daftar Langkah di Samping */
+.step-sidebar-card {
+  background: linear-gradient(180deg, #eff6ff 0%, #e0ecff 100%);
+  border: 1px solid #93c5fd;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 86px;
+}
+
+.step-sidebar-card h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.step-item-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.step-item-btn:hover {
+  border-color: var(--blue-border);
+  background: var(--blue-soft);
+}
+
+.step-item-btn.is-current {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
+}
+
+.step-item-btn.is-visited:not(.is-current) {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.step-num-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: rgba(15, 41, 82, 0.08);
+}
+
+.step-item-btn.is-current .step-num-dot {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Halaman 3: Kuis per Bab
+   ========================================================================== */
+.chapter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.quiz-card {
+  background: linear-gradient(180deg, #f5f9ff 0%, #e7f0ff 100%);
+  border: 1px solid #93c5fd;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  max-width: 820px;
+}
+
+.quiz-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.quiz-question {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 16px 0 20px;
+  line-height: 1.5;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text-main);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.option-letter {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.option-btn.is-correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: #14532d;
+}
+
+.option-btn.is-correct .option-letter {
+  background: var(--success);
+  color: #ffffff;
+}
+
+.option-btn.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: #7f1d1d;
+}
+
+.option-btn.is-wrong .option-letter {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.feedback-box {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+}
+
+.feedback-box.is-correct {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: #14532d;
+}
+
+.feedback-box.is-wrong {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: #7f1d1d;
+}
+
+.feedback-title {
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.quiz-result-score {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
+  color: #ffffff;
+  margin: 8px auto 16px;
+  box-shadow: 0 12px 24px rgba(29, 99, 237, 0.25);
+}
+
+.quiz-result-score strong {
+  font-size: 2.3rem;
+  line-height: 1.05;
+}
+
+.quiz-result-score span {
+  font-size: 0.85rem;
+  color: #bfdbfe;
+  font-weight: 600;
+}
+
+.quiz-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.quiz-review-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Halaman 4: Progres Belajar
+   ========================================================================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #93c5fd;
+  border-top: 4px solid var(--blue);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stats-grid .stat-card:nth-child(2) {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #fdba74;
+  border-top-color: var(--orange);
+}
+
+.stats-grid .stat-card:nth-child(3) {
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  border-color: #6ee7b7;
+  border-top-color: #10b981;
+}
+
+.stat-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.stat-sub {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  color: var(--text-body);
+}
+
+.progress-table-card {
+  background: linear-gradient(180deg, #f4f8ff 0%, #e6f0ff 100%);
+  border: 1px solid #93c5fd;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+body.is-teacher-mode .progress-table-card {
+  background: linear-gradient(180deg, #f0fdfa 0%, #dcfcf3 100%);
+  border-color: #5eead4;
+}
+
+.progress-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.progress-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--radius-md);
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Komponen Pemisahan per Kelas (X, XI, XII) & Sub-bab di Dalamnya
+   ========================================================================== */
+.subbab-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(147, 197, 253, 0.55);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.subbab-preview-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-body);
+  font-weight: 600;
+}
+
+.class-header-banner {
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  color: #ffffff;
+  margin-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-md);
+}
+
+.class-header-banner h1 {
+  margin: 6px 0 6px;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.class-header-banner p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 620px;
+  font-size: 0.95rem;
+}
+
+.subchapters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.selector-group {
+  background: linear-gradient(90deg, #eff6ff 0%, #e0e7ff 100%);
+  border: 1px solid #93c5fd;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.selector-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.selector-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  min-width: 78px;
+}
+
+.class-progress-section {
+  background: linear-gradient(180deg, #f4f8ff 0%, #e6f0ff 100%);
+  border: 1px solid #93c5fd;
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+
+body.is-teacher-mode .class-progress-section {
+  background: linear-gradient(180deg, #f0fdfa 0%, #dcfcf3 100%);
+  border-color: #5eead4;
+}
+
+.class-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--bg-page);
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   Portal Guru (Pemisah Tampilan Guru & Siswa), Form, PDF, Video, Refleksi
+   ========================================================================== */
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  border-radius: 10px;
+}
+
+.btn-role-switch {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+  min-height: 42px;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-role-switch:hover {
+  background: var(--navy-soft);
+}
+
+body.is-teacher-mode .sidebar {
+  background: linear-gradient(180deg, #0f3d3e 0%, #092729 100%);
+}
+
+body.is-teacher-mode .nav-btn.is-active {
+  background: #0d9488;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+}
+
+body.is-teacher-mode .btn-role-switch {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+body.is-teacher-mode .btn-role-switch:hover {
+  background: var(--blue-hover);
+}
+
+.teacher-hero {
+  background: linear-gradient(125deg, #0b3537 0%, #0d9488 64%, #2dd4bf 100%);
+}
+
+.profile-pill-bar {
+  background: linear-gradient(90deg, rgba(239, 246, 255, 0.95) 0%, rgba(224, 231, 255, 0.95) 65%, rgba(255, 247, 237, 0.95) 100%);
+  backdrop-filter: blur(8px);
+  border: 1px solid #93c5fd;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   Kotak Instruksi Penulis (Untuk Siswa & Panduan Penulis/Guru)
+   ========================================================================== */
+.writer-guide-box {
+  background: linear-gradient(180deg, #fef3c7 0%, #fffbeb 100%);
+  border: 1px solid #fcd34d;
+  border-left: 5px solid var(--orange);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin: 14px 0 18px;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.08);
+}
+
+.writer-guide-box.is-teacher {
+  background: linear-gradient(180deg, #ccfbf1 0%, #e6fffa 100%);
+  border-color: #5eead4;
+  border-left-color: #0d9488;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.09);
+}
+
+.writer-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.writer-guide-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.writer-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.writer-guide-step {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+
+.writer-guide-step strong {
+  display: block;
+  color: var(--navy);
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+}
+
+.writer-checklist {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: var(--text-body);
+}
+
+.writer-checklist li {
+  margin-bottom: 4px;
+}
+
+/* Kartu Upload Tugas PDF di Sub-bab */
+.pdf-upload-card {
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  border: 2px solid #93c5fd;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-top: 22px;
+}
+
+.pdf-upload-card h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 1.08rem;
+}
+
+.pdf-dropzone {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--blue-soft);
+  border: 2px dashed #93c5fd;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.pdf-submitted-box {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+/* Formulir Rapi (Dipakai di Halaman Guru, Video, Refleksi, Tugas) */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.form-textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.alert-inline {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.alert-inline.is-success {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.alert-inline.is-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+/* Menu Video Pembelajaran */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.video-card {
+  background: linear-gradient(180deg, #f4f8ff 0%, #e4efff 100%);
+  border: 1px solid #93c5fd;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.video-grid .video-card:nth-child(2n) {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #fdba74;
+}
+
+body.is-teacher-mode .video-card {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%);
+  border-color: #5eead4;
+}
+
+.video-stage {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f172a;
+  color: #ffffff;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.video-stage iframe,
+.video-stage video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.interactive-video-cover {
+  padding: 18px;
+  text-align: center;
+  background: linear-gradient(135deg, #0f2952 0%, #1d63ed 60%, #f97316 100%);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Menu Refleksi Pembelajaran */
+.reflection-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.reflection-card {
+  background: linear-gradient(180deg, #f5f9ff 0%, #e7f0ff 100%);
+  border: 1px solid #93c5fd;
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+body.is-teacher-mode .reflection-card {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%);
+  border-color: #5eead4;
+}
+
+.reflection-prompt-box {
+  background: var(--orange-soft);
+  border: 1px solid var(--orange-border);
+  border-left: 5px solid var(--orange);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 12px 0 16px;
+}
+
+/* Tabel Data Siswa & Tugas PDF Masuk (Halaman Guru) */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #f4f8ff;
+  font-size: 0.9rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: #e9f2ff;
+}
+
+body.is-teacher-mode .data-table {
+  background: #f0fdfa;
+}
+
+body.is-teacher-mode .data-table tbody tr:nth-child(even) {
+  background: #dcfcf3;
+}
+
+.data-table th {
+  background: linear-gradient(90deg, #0f2952 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+body.is-teacher-mode .data-table th {
+  background: linear-gradient(90deg, #0b3537 0%, #0d9488 100%);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Modal Pratinjau PDF & Edit */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 820px;
+  max-height: 90vh;
+  background: linear-gradient(180deg, #eff6ff 0%, #e0ecff 100%);
+  border: 1px solid #93c5fd;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 16px 22px;
+  background: linear-gradient(90deg, #0f2952 0%, #1d63ed 100%);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body.is-teacher-mode .modal-dialog {
+  background: linear-gradient(180deg, #f0fdfa 0%, #dcfcf3 100%);
+  border-color: #5eead4;
+}
+
+body.is-teacher-mode .modal-header {
+  background: linear-gradient(90deg, #0b3537 0%, #0d9488 100%);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.modal-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+}
+
+.pdf-preview-frame {
+  width: 100%;
+  height: 52vh;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   Halaman Login Khusus Guru & Siswa + Login Cepat
+   ========================================================================== */
+body.is-logged-out .sidebar,
+body.is-logged-out .topbar,
+body.is-logged-out .mobile-nav {
+  display: none !important;
+}
+
+body.is-logged-out .main-content {
+  padding: 36px 18px 48px;
+  max-width: 980px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-screen {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.auth-brand-panel {
+  background: linear-gradient(145deg, #0c234a 0%, #1d63ed 64%, #38bdf8 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 34px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-brand-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.auth-brand-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-brand-panel.is-teacher-tab {
+  background: linear-gradient(145deg, #0b3537 0%, #0d9488 68%, #2dd4bf 100%);
+}
+
+.auth-feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.auth-feature-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.auth-card {
+  background: linear-gradient(180deg, #f5f9ff 0%, #e5efff 100%);
+  border: 1px solid #93c5fd;
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #dbeafe;
+  padding: 6px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.auth-tab-btn {
+  min-height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-body);
+  font-weight: 700;
+  font-size: 0.94rem;
+  transition: all 0.15s ease;
+}
+
+.auth-tab-btn.is-active {
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-login-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+}
+
+.quick-login-box.is-teacher {
+  background: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+.quick-student-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 170px;
+  overflow-y: auto;
+  margin-top: 10px;
+  padding-right: 4px;
+}
+
+.quick-student-chip {
+  border: 1px solid var(--blue-border);
+  background: #ffffff;
+  color: var(--navy);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quick-student-chip:hover {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(29, 99, 237, 0.22);
+}
+
+@media (max-width: 860px) {
+  .auth-screen {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-student-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Navigasi Bawah Khusus Ponsel
+   ========================================================================== */
+.mobile-nav {
+  display: none;
+}
+
+/* ==========================================================================
+   Responsif Tablet & HP
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .chapters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .material-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .step-sidebar-card {
+    position: static;
+  }
+}
+
+@media (max-width: 860px) {
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-mobile-brand {
+    display: inline-flex;
+  }
+
+  .search-box {
+    order: 3;
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  .main-content {
+    padding: 18px 16px 96px;
+  }
+
+  .hero-banner {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+  }
+
+  .hero-ring-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .progress-ring-wrap {
+    margin: 0;
+  }
+
+  .chapters-grid,
+  .subchapters-grid,
+  .video-grid,
+  .form-grid,
+  .stats-grid,
+  .writer-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .class-header-banner,
+  .class-progress-section {
+    padding: 18px 16px;
+  }
+
+  .progress-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .card-panel,
+  .quiz-card {
+    padding: 20px 16px;
+  }
+
+  .mobile-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    background: linear-gradient(90deg, rgba(219, 234, 254, 0.96) 0%, rgba(224, 231, 255, 0.96) 100%);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid #93c5fd;
+    box-shadow: 0 -4px 18px rgba(15, 41, 82, 0.12);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  }
+
+  body.is-teacher-mode .mobile-nav {
+    background: linear-gradient(90deg, rgba(204, 251, 241, 0.96) 0%, rgba(209, 250, 229, 0.96) 100%);
+    border-top-color: #5eead4;
+  }
+
+  .mobile-nav-btn {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    padding: 4px 2px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    border-radius: 10px;
+  }
+
+  .mobile-nav-btn.is-active {
+    color: var(--blue);
+    background: var(--blue-soft);
+  }
+}
